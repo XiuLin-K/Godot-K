@@ -1,0 +1,69 @@
+extends Node2D
+#@onready var tile_map: TileMap = $TileMap
+@onready var camera_2d: Camera2D = $K/Camera2D
+@onready var di_ban: TileMapLayer = $DiBan
+#侦探
+@onready var k: K = $K
+
+var XiFuHuDong = null
+signal Worl_Player_HuDong
+
+func _ready() -> void:
+	#先拿到我们在tile_map上占用了多大的范围
+	var used :=di_ban.get_used_rect().grow(-1)
+	#然后在拿到一个图块的大小
+	var title_size :=di_ban.tile_set.tile_size
+	
+	#顶部的极限距离
+	#position指的是矩形左上角的位置,end指的是矩形右下角的位置
+	camera_2d.limit_top =used.position.y * title_size.y
+	camera_2d.limit_right =used.end.x * title_size.x
+	camera_2d.limit_bottom =used.end.y * title_size.y +10
+	camera_2d.limit_left =used.position.x * title_size.x
+	
+	camera_2d.reset_smoothing()
+
+func update_player(pos: Vector2,direction:K.Direction) -> void:
+	#更新玩家的位置
+	k.global_position = pos
+	#屏蔽摄像机跟过去的过程
+	#将相机的位置立即设置为其当前平滑的目标位置。
+	#更新玩家的朝向
+	k.direction = direction
+	camera_2d.reset_smoothing()
+	#强制相机立即更新滚动
+	camera_2d.force_update_scroll()
+
+#获取到所有的Enemy节点
+func to_dict() ->Dictionary:
+	#敌人路径
+	var enemies_alive :={}
+	#敌人血量
+	var enemies_HP :=[]
+	for node in get_tree().get_nodes_in_group("Enemy"):
+		#print(node.stats.health)
+		#敌人的路径
+		var  path := get_path_to(node)
+		#敌人的血量
+		var  HP = node.stats.health
+		#敌人的节点名字
+		var enemies_name := get_path_to(node)
+		print(HP)
+		#把敌人添加进enemies_alive字典里
+		#enemies_alive{
+			#"enemies_name":[path,HP]
+		#}
+		enemies_alive[enemies_name]=[path,HP]
+	return{
+		enemies_alive=enemies_alive,
+	}
+
+func from_dict(dict: Dictionary) -> void:
+	for node in get_tree().get_nodes_in_group("Enemy"):
+		var enemies_name := get_path_to(node)
+		if enemies_name not in dict.enemies_alive:
+			node.queue_free()
+		if enemies_name in dict.enemies_alive: 
+			#var A=dict.enemies_alive[node.name]
+			node.stats.health=dict.enemies_alive[enemies_name][1]
+			#print()

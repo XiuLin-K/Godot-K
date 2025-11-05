@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxa70a417e5k4"]
+
+[ext_resource type="Script" uid="uid://ce26lmae8hfqe" path="res://CeShi/xun_lu_ai.gd" id="1_5s5q6"]
+[ext_resource type="Texture2D" uid="uid://d1ncxffqkwrrs" path="res://MFSN.png" id="1_ojdpr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5s5q6"]
+size = Vector2(11, 57)
+
+[node name="Node2D" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_5s5q6")
+
+[node name="Mfsn" type="Sprite2D" parent="."]
+position = Vector2(-11, -34.000008)
+scale = Vector2(0.06738281, 0.06738282)
+texture = ExtResource("1_ojdpr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, -28.5)
+shape = SubResource("RectangleShape2D_5s5q6")
+
+[node name="PathFindTimer" type="Timer" parent="."]
+wait_time = 0.3
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(1, -39)
+target_position = Vector2(156, -1)
+collision_mask = 2
+
+[connection signal="timeout" from="PathFindTimer" to="." method="_on_path_find_timer_timeout"]

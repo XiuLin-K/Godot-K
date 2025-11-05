@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cl1oakwh1ei28"]
+
+[ext_resource type="Theme" uid="uid://d05e5at7cktk1" path="res://scenes/ui/XiangSuZhuTi.tres" id="1_nx6bu"]
+[ext_resource type="Script" uid="uid://dwp3714hfvplt" path="res://scenes/ui/volume_slider.gd" id="2_ht5pr"]
+
+[node name="VolumeSlider" type="HSlider"]
+offset_right = 268.0
+offset_bottom = 16.0
+theme = ExtResource("1_nx6bu")
+max_value = 1.0
+step = 0.1
+value = 0.5
+script = ExtResource("2_ht5pr")

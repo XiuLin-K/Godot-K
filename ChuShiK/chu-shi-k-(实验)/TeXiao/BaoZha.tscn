@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://i17vusl8pbsk"]
+
+[ext_resource type="Texture2D" uid="uid://b0287rqug52pv" path="res://TeXiao/BaoZha.png" id="1_dt6wp"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_giawh"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_7yvca"]
+offsets = PackedFloat32Array(0, 0.304933, 0.349776, 0.524664, 0.578475, 0.73991, 0.766816, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 1, 0.134986, 1, 1, 0.635294, 0.054902, 1, 1, 0.656658, 0.110263, 1, 1, 0.235294, 0.133333, 1, 1, 0.312192, 0.220484, 1, 0.168627, 0.168627, 0.168627, 1, 0.168627, 0.168627, 0.168627, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5hhe1"]
+gradient = SubResource("Gradient_7yvca")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qbwq1"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 57.09
+angle_min = -720.0
+angle_max = 720.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+color_ramp = SubResource("GradientTexture1D_5hhe1")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="BaoZhaXiangSu" type="GPUParticles2D"]
+material = SubResource("CanvasItemMaterial_giawh")
+position = Vector2(1, -13)
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_qbwq1")
+texture = ExtResource("1_dt6wp")
+lifetime = 0.5
+explosiveness = 0.43
+randomness = 0.42
+fixed_fps = 60
+draw_order = 0

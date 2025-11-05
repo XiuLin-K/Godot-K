@@ -1,0 +1,97 @@
+[gd_scene load_steps=11 format=3 uid="uid://bfmdfjl7h7k31"]
+
+[ext_resource type="Texture2D" uid="uid://blp3g0ynuwj1s" path="res://assets/textures/ui/GUI.png" id="1_dvh5f"]
+[ext_resource type="Script" uid="uid://ryd2armae51k" path="res://scenes/ui/status_panel.gd" id="1_ycn8u"]
+[ext_resource type="Texture2D" uid="uid://d1himb6anelis" path="res://assets/textures/characters/K/K-Idle.png" id="2_ycn8u"]
+[ext_resource type="Shader" uid="uid://b8ehob4tjfp5y" path="res://scenes/ZhouSeQi/XieTiaoShanSuo.gdshader" id="4_7ugt6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ugt6"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+texture = ExtResource("1_dvh5f")
+region_rect = Rect2(2, 34, 44, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvh5f"]
+atlas = ExtResource("2_ycn8u")
+region = Rect2(61, 41, 16, 12)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fcqgw"]
+shader = ExtResource("4_7ugt6")
+shader_parameter/whiten_amount = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ugt6"]
+atlas = ExtResource("1_dvh5f")
+region = Rect2(72, 22, 49, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xie1"]
+atlas = ExtResource("1_dvh5f")
+region = Rect2(135, 20, 52, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4y0c"]
+atlas = ExtResource("1_dvh5f")
+region = Rect2(6, 22, 49, 3)
+
+[node name="StatusPanel" type="HBoxContainer"]
+offset_right = 138.0
+offset_bottom = 27.0
+script = ExtResource("1_ycn8u")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(34, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_7ugt6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_dvh5f")
+stretch_mode = 5
+
+[node name="HealthBar" type="TextureProgressBar" parent="."]
+material = SubResource("ShaderMaterial_fcqgw")
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+value = 0.6
+nine_patch_stretch = true
+stretch_margin_top = 3
+texture_progress = SubResource("AtlasTexture_7ugt6")
+
+[node name="BeiJing" type="TextureProgressBar" parent="HealthBar"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+value = 1.0
+nine_patch_stretch = true
+stretch_margin_right = 2
+texture_progress = SubResource("AtlasTexture_6xie1")
+
+[node name="EasedHealthBar" type="TextureProgressBar" parent="HealthBar"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+value = 1.0
+nine_patch_stretch = true
+stretch_margin_top = 3
+texture_progress = SubResource("AtlasTexture_g4y0c")

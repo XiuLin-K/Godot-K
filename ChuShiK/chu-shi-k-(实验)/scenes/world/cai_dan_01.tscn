@@ -1,0 +1,205 @@
+[gd_scene load_steps=20 format=3 uid="uid://cnfu7rfmo35wg"]
+
+[ext_resource type="Theme" uid="uid://d05e5at7cktk1" path="res://scenes/ui/XiangSuZhuTi.tres" id="1_1hajk"]
+[ext_resource type="Script" uid="uid://cop4vj4es2psw" path="res://scenes/world/cai_dan_01.gd" id="1_5ujda"]
+[ext_resource type="FontFile" uid="uid://dgfr1qrtrkj5m" path="res://assets/textures/ui/Silver.ttf" id="2_5ujda"]
+[ext_resource type="Texture2D" uid="uid://c1u8b52caalx3" path="res://assets/textures/environmens/ZhuCaiDan/2.png" id="3_3d8ik"]
+[ext_resource type="AudioStream" uid="uid://dbg7ts6wntats" path="res://assets/audio/bgm/ChuanYueXingXing.mp3" id="3_6l3fc"]
+[ext_resource type="Texture2D" uid="uid://cod6r23th6op1" path="res://assets/textures/environmens/ZhuCaiDan/parallaxcitywater.png" id="3_gcfps"]
+[ext_resource type="Texture2D" uid="uid://djlaeobsnmga1" path="res://assets/textures/environmens/ZhuCaiDan/parallaxcitysky.png" id="4_5ujda"]
+[ext_resource type="Texture2D" uid="uid://cp2pr5jtnybtd" path="res://assets/textures/environmens/ZhuCaiDan/parallaxcityfront.png" id="5_1hajk"]
+[ext_resource type="Texture2D" uid="uid://b4xdvqypn4li0" path="res://assets/textures/environmens/ZhuCaiDan/parallaxcitybackgroundmountain2.png" id="6_6l3fc"]
+[ext_resource type="Texture2D" uid="uid://bdlxgnfktwvab" path="res://assets/textures/environmens/ZhuCaiDan/parallaxcitybackgroundmountain.png" id="7_4uoby"]
+[ext_resource type="Texture2D" uid="uid://k3mrt6cbfrld" path="res://assets/textures/environmens/ZhuCaiDan/parallaxcitybuildings.png" id="8_3duat"]
+[ext_resource type="Texture2D" uid="uid://18qt63hmrc38" path="res://assets/textures/environmens/ZhuCaiDan/parallaxcitywaterreflexion.png" id="9_0s7fg"]
+
+[sub_resource type="Animation" id="Animation_1hajk"]
+resource_name = "ChuShi"
+length = 0.5
+step = 0.03
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("V:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.554785, 1),
+"update": 0,
+"values": [Vector2(386, 91), Vector2(286, 91)]
+}
+
+[sub_resource type="Animation" id="Animation_qcl1p"]
+resource_name = "KaiShi"
+length = 50.0
+loop_mode = 2
+step = 0.03
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChengShi:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 50),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(342, 108), Vector2(58, 108)]
+}
+
+[sub_resource type="Animation" id="Animation_grsai"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChengShi:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(342, 108)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("V:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(286, 109)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_krqsy"]
+_data = {
+&"ChuShi": SubResource("Animation_1hajk"),
+&"KaiShi": SubResource("Animation_qcl1p"),
+&"RESET": SubResource("Animation_grsai")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bthhn"]
+
+[sub_resource type="Gradient" id="Gradient_1hajk"]
+colors = PackedColorArray(0.262745, 0.796078, 1, 1, 0.592157, 0.0313726, 0.8, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6l3fc"]
+gradient = SubResource("Gradient_1hajk")
+fill_from = Vector2(0.504274, 1)
+fill_to = Vector2(0.512821, 0)
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1hajk")
+script = ExtResource("1_5ujda")
+bgm = ExtResource("3_6l3fc")
+
+[node name="ChengShi" type="Node2D" parent="."]
+position = Vector2(342, 108)
+scale = Vector2(0.18, 0.18)
+metadata/_edit_lock_ = true
+
+[node name="Parallaxcitysky" type="Sprite2D" parent="ChengShi"]
+position = Vector2(-5.55573, 4.23855e-05)
+texture = ExtResource("4_5ujda")
+
+[node name="Parallaxcitywater" type="Sprite2D" parent="ChengShi"]
+z_index = -7
+texture = ExtResource("3_gcfps")
+
+[node name="Parallaxcitybackgroundmountain" type="Sprite2D" parent="ChengShi"]
+texture = ExtResource("7_4uoby")
+
+[node name="Parallaxcitywaterreflexion" type="Sprite2D" parent="ChengShi"]
+texture = ExtResource("9_0s7fg")
+
+[node name="Parallaxcityfront" type="Sprite2D" parent="ChengShi"]
+texture = ExtResource("5_1hajk")
+
+[node name="Parallaxcitybackgroundmountain2" type="Sprite2D" parent="ChengShi"]
+texture = ExtResource("6_6l3fc")
+
+[node name="Parallaxcitybuildings" type="Sprite2D" parent="ChengShi"]
+position = Vector2(-0.000169542, 4.23855e-05)
+texture = ExtResource("8_3duat")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_krqsy")
+}
+autoplay = "ChuShi"
+
+[node name="Label" type="Label" parent="."]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -176.0
+offset_top = 17.0
+offset_right = 14.0
+offset_bottom = 101.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_5ujda")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxTexture_bthhn")
+text = "交错都市"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Label"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -12.0
+offset_right = 189.0
+offset_bottom = 56.0
+texture = SubResource("GradientTexture2D_6l3fc")
+
+[node name="V" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -107.0
+offset_right = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="NewGame" type="Button" parent="V"]
+layout_mode = 2
+text = "新的链接"
+
+[node name="LoadGame" type="Button" parent="V"]
+layout_mode = 2
+text = "恢复链接"
+
+[node name="ExitGame" type="Button" parent="V"]
+layout_mode = 2
+text = "断开链接"
+
+[node name="2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(117, 32)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("3_3d8ik")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(192, 108)
+process_callback = 0
+position_smoothing_enabled = true
+
+[connection signal="pressed" from="V/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="V/LoadGame" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="V/ExitGame" to="." method="_on_exit_game_pressed"]

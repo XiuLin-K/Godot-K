@@ -1,0 +1,364 @@
+[gd_scene load_steps=10 format=3 uid="uid://rcsj0v2vsfqr"]
+
+[ext_resource type="PackedScene" uid="uid://cl1oakwh1ei28" path="res://scenes/ui/volume_slider.tscn" id="1_7ae1l"]
+[ext_resource type="Theme" uid="uid://b307gu0cm0w8y" path="res://scenes/ui/ZanTingCaiDan.tres" id="1_dqrw5"]
+[ext_resource type="Texture2D" uid="uid://beh7tqrix8ts7" path="res://assets/textures/ui/CaiDanShu/CanDanBeiJing01.png" id="2_2bt37"]
+[ext_resource type="Script" uid="uid://h6agbjmjh74j" path="res://scenes/ui/zan_ting_cai_dan.gd" id="2_4pbbs"]
+[ext_resource type="Texture2D" uid="uid://dy5iecgc0p86o" path="res://assets/textures/ui/CaiDanShu/1.png" id="4_62qhm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_62qhm"]
+content_margin_left = 10.0
+content_margin_top = 20.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_2bt37")
+region_rect = Rect2(0, 0, 625, 509)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pbbs"]
+atlas = ExtResource("4_62qhm")
+region = Rect2(384, 4295, 47, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62qhm"]
+atlas = ExtResource("4_62qhm")
+region = Rect2(385, 4312, 46, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4pbbs"]
+content_margin_left = 24.0
+draw_center = false
+
+[node name="ZanTingCaiDan" type="Control" node_paths=PackedStringArray("ATK", "DEF", "HP_MAX", "HP", "SPEED")]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_dqrw5")
+script = ExtResource("2_4pbbs")
+ATK = NodePath("PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_02/text_02")
+DEF = NodePath("PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_02/text_02")
+HP_MAX = NodePath("PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_01/text_01")
+HP = NodePath("PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_01/text_01")
+SPEED = NodePath("PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_03/text_03")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.435294)
+
+[node name="Button-BiaoQian1" type="Button" parent="."]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 34.0
+offset_right = 340.0
+offset_bottom = 52.0
+theme_type_variation = &"ButtonBiaoQian"
+text = "设置"
+
+[node name="Button-BiaoQian2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 283.0
+offset_top = 60.0
+offset_right = 338.0
+offset_bottom = 78.0
+theme_type_variation = &"ButtonBiaoQian"
+text = "属性"
+
+[node name="Button-BiaoQian3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 86.0
+offset_right = 336.0
+offset_bottom = 104.0
+theme_type_variation = &"ButtonBiaoQian"
+text = "装备"
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(218, 205)
+layout_mode = 0
+offset_left = 84.5
+offset_top = 35.0
+offset_right = 299.5
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_62qhm")
+
+[node name="she_zhi_01" type="VBoxContainer" parent="PanelContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/she_zhi_01"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "暂停"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer/she_zhi_01/Label"]
+layout_mode = 0
+anchor_left = 0.825667
+anchor_top = -1.73913
+anchor_right = 0.830796
+anchor_bottom = -1.51691
+offset_left = -88.4821
+offset_top = 59.0
+offset_right = -42.4821
+offset_bottom = 60.0
+texture = SubResource("AtlasTexture_4pbbs")
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioSettings" type="PanelContainer" parent="PanelContainer/she_zhi_01"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/she_zhi_01/AudioSettings"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+columns = 2
+
+[node name="Label" type="Label" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "主音量"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect1" type="TextureRect" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer/Label"]
+layout_mode = 0
+anchor_left = 0.517857
+anchor_top = -0.333333
+anchor_right = 0.517857
+anchor_bottom = -0.333333
+offset_left = -18.0
+offset_top = 22.0
+offset_right = 28.0
+offset_bottom = 23.0
+scale = Vector2(0.75, 1)
+texture = SubResource("AtlasTexture_62qhm")
+metadata/_edit_use_anchors_ = true
+
+[node name="VolumeSlider" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer" instance=ExtResource("1_7ae1l")]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Label2" type="Label" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer"]
+layout_mode = 2
+text = "音效"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer/Label2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.304688
+anchor_top = 0.5
+anchor_right = 0.304688
+anchor_bottom = 0.5
+offset_left = -2.03125
+offset_top = 7.0
+offset_right = 43.9688
+offset_bottom = 8.0
+scale = Vector2(0.5, 1)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_62qhm")
+metadata/_edit_use_anchors_ = true
+
+[node name="VolumeSlider2" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer" instance=ExtResource("1_7ae1l")]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+bus = &"SFX"
+
+[node name="Label3" type="Label" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer"]
+layout_mode = 2
+text = "音乐"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer/Label3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.304688
+anchor_top = 0.75463
+anchor_right = 0.304688
+anchor_bottom = 0.75463
+offset_left = -2.03125
+offset_top = 2.41668
+offset_right = 43.9688
+offset_bottom = 3.41668
+scale = Vector2(0.5, 1)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_62qhm")
+metadata/_edit_use_anchors_ = true
+
+[node name="VolumeSlider3" parent="PanelContainer/she_zhi_01/AudioSettings/GridContainer" instance=ExtResource("1_7ae1l")]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+bus = &"BGM"
+
+[node name="Actions" type="PanelContainer" parent="PanelContainer/she_zhi_01"]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/she_zhi_01/Actions"]
+layout_mode = 2
+alignment = 1
+
+[node name="Resume" type="Button" parent="PanelContainer/she_zhi_01/Actions/HBoxContainer"]
+layout_mode = 2
+text = "返回游戏"
+
+[node name="Quit" type="Button" parent="PanelContainer/she_zhi_01/Actions/HBoxContainer"]
+layout_mode = 2
+text = "退出游戏"
+
+[node name="ShuXing_02" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="Label" type="Label" parent="PanelContainer/ShuXing_02"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "属 性"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer/ShuXing_02/Label"]
+layout_mode = 0
+anchor_left = 0.825667
+anchor_top = -1.73913
+anchor_right = 0.830796
+anchor_bottom = -1.51691
+offset_left = -88.4821
+offset_top = 59.0
+offset_right = -42.4821
+offset_bottom = 60.0
+texture = SubResource("AtlasTexture_4pbbs")
+metadata/_edit_use_anchors_ = true
+
+[node name="ShuXing" type="PanelContainer" parent="PanelContainer/ShuXing_02"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_4pbbs")
+
+[node name="DIV" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="DIV_left" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV"]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Hang_01" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_01"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "生命 :"
+
+[node name="text_01" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_01"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "NULL"
+
+[node name="Hang_02" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_02"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "攻击 :"
+
+[node name="text_02" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_02"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "NULL"
+
+[node name="Hang_03" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_03"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "速度 :"
+
+[node name="text_03" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_left/VBoxContainer/Hang_03"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "NULL"
+
+[node name="DIV_right" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV"]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Hang_01" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_01"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "生命上限 :"
+
+[node name="text_01" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_01"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "NULL"
+
+[node name="Hang_02" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_02"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "护甲 :"
+
+[node name="text_02" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_02"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "NULL"
+
+[node name="Hang_03" type="HBoxContainer" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_03"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "体力上限 :"
+
+[node name="text_03" type="Label" parent="PanelContainer/ShuXing_02/ShuXing/DIV/DIV_right/VBoxContainer/Hang_03"]
+layout_mode = 2
+theme_type_variation = &"textLabel"
+text = "NULL"
+
+[connection signal="pressed" from="Button-BiaoQian1" to="." method="_on_button_biao_qian_1_pressed"]
+[connection signal="pressed" from="Button-BiaoQian2" to="." method="_on_button_biao_qian_2_pressed"]
+[connection signal="pressed" from="Button-BiaoQian3" to="." method="_on_button_biao_qian_3_pressed"]
+[connection signal="pressed" from="PanelContainer/she_zhi_01/Actions/HBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PanelContainer/she_zhi_01/Actions/HBoxContainer/Quit" to="." method="_on_quit_pressed"]

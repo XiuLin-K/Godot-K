@@ -1,0 +1,97 @@
+[gd_scene load_steps=8 format=3 uid="uid://comyx2caiybbq"]
+
+[ext_resource type="Script" uid="uid://ckbx0jmwy0jfp" path="res://scenes/ui/ji_neng_lun_bo.gd" id="1_pamjw"]
+[ext_resource type="Script" uid="uid://b1x70wfk8ua5y" path="res://scenes/ui/lun_pan.gd" id="1_q6e14"]
+[ext_resource type="Texture2D" uid="uid://bhxba4hyitirj" path="res://assets/textures/TeXiao/MoFa/MoFaHeJi.png" id="2_pamjw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxd3w"]
+atlas = ExtResource("2_pamjw")
+region = Rect2(0, 13, 24, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xabp8"]
+atlas = ExtResource("2_pamjw")
+region = Rect2(33, 12, 24, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xw3g"]
+atlas = ExtResource("2_pamjw")
+region = Rect2(70, 5, 34, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_punrp"]
+atlas = ExtResource("2_pamjw")
+region = Rect2(115, 0, 33, 34)
+
+[node name="JiNengLunBoTu" type="Node2D"]
+script = ExtResource("1_pamjw")
+
+[node name="CarouselContainer" type="Node2D" parent="." node_paths=PackedStringArray("position_offset_node")]
+script = ExtResource("1_q6e14")
+spacing = 7.0
+opacity_strength = 0.718
+scale_strength = 0.303
+selected_index = 1
+position_offset_node = NodePath("Control")
+metadata/_custom_type_script = "uid://b1x70wfk8ua5y"
+
+[node name="Control" type="Control" parent="CarouselContainer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -57.9998
+offset_right = -17.9994
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="JiGuangA" type="TextureRect" parent="CarouselContainer/Control"]
+modulate = Color(1, 1, 1, 0.282)
+z_index = -1
+layout_mode = 0
+offset_top = -17.0
+offset_right = 34.0
+offset_bottom = 17.0
+scale = Vector2(0.697, 0.697)
+pivot_offset = Vector2(17, 17)
+texture = SubResource("AtlasTexture_dxd3w")
+stretch_mode = 5
+
+[node name="HuoQiu" type="TextureRect" parent="CarouselContainer/Control"]
+z_index = 1
+layout_mode = 0
+offset_left = 41.0
+offset_top = -17.0
+offset_right = 75.0
+offset_bottom = 17.0
+pivot_offset = Vector2(17, 17)
+texture = SubResource("AtlasTexture_xabp8")
+stretch_mode = 5
+
+[node name="LieNiao" type="TextureRect" parent="CarouselContainer/Control"]
+modulate = Color(1, 1, 1, 0.282)
+z_index = -1
+layout_mode = 0
+offset_left = 82.0
+offset_top = -17.0
+offset_right = 116.0
+offset_bottom = 17.0
+scale = Vector2(0.697, 0.697)
+pivot_offset = Vector2(17, 17)
+texture = SubResource("AtlasTexture_7xw3g")
+stretch_mode = 5
+
+[node name="BingJu" type="TextureRect" parent="CarouselContainer/Control"]
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+layout_mode = 0
+offset_left = 123.0
+offset_top = -17.0
+offset_right = 157.0
+offset_bottom = 17.0
+scale = Vector2(0.394, 0.394)
+pivot_offset = Vector2(17, 17)
+texture = SubResource("AtlasTexture_punrp")
+stretch_mode = 5
+
+[node name="DaoJiShiTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 1.5
+one_shot = true
+
+[connection signal="timeout" from="DaoJiShiTimer" to="." method="_on_dao_ji_shi_timer_timeout"]

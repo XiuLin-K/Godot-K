@@ -1,0 +1,8 @@
+[gd_resource type="CanvasTexture" load_steps=3 format=3 uid="uid://cfbo785vj5sy3"]
+
+[ext_resource type="Texture2D" uid="uid://n58txn4vg7h7" path="res://assets/textures/characters/ATM/DJ/IDEL/IDEL1-sheet.png" id="1_s4356"]
+[ext_resource type="Texture2D" uid="uid://b2gsvofvi31gj" path="res://assets/textures/characters/DJ_FaXian/HouZou1-sheet.png" id="2_tt46a"]
+
+[resource]
+diffuse_texture = ExtResource("1_s4356")
+normal_texture = ExtResource("2_tt46a")

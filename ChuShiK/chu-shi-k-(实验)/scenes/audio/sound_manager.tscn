@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://cq7girjo08eat"]
+
+[ext_resource type="AudioStream" uid="uid://v4y8eykdptdh" path="res://assets/audio/K/30_Jump_03.wav" id="1_agr4u"]
+[ext_resource type="Script" uid="uid://bxpqu5odlud28" path="res://scenes/audio/sound_manager.gd" id="1_pohq1"]
+[ext_resource type="AudioStream" uid="uid://ddsdvkichixo5" path="res://assets/audio/UI/click_01.mp3" id="2_abh4t"]
+[ext_resource type="AudioStream" uid="uid://d2uw7vjucig6" path="res://assets/audio/K/13_human_jump_land_2.wav" id="2_pohq1"]
+[ext_resource type="AudioStream" uid="uid://dqhxthx4ltp7" path="res://assets/audio/K/SFX_Hit06.ogg" id="3_scbax"]
+[ext_resource type="AudioStream" uid="uid://5yvomvhnrv4u" path="res://assets/audio/K/HuoQiu.wav" id="5_scbax"]
+[ext_resource type="AudioStream" uid="uid://ppymifmr3edt" path="res://assets/audio/UI/click_10.mp3" id="7_64km6"]
+
+[node name="SoundManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_pohq1")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Click01" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("2_abh4t")
+bus = &"SFX"
+
+[node name="30Jump03" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("1_agr4u")
+volume_db = 10.0
+bus = &"SFX"
+
+[node name="13HumanJumpLand2" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("2_pohq1")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="SfxHit06" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("3_scbax")
+volume_db = -15.0
+bus = &"SFX"
+
+[node name="HuoQiu" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("5_scbax")
+bus = &"SFX"
+
+[node name="Click10" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("7_64km6")
+bus = &"SFX"
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"BGM"

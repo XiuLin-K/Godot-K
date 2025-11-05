@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://dnmgjjwwujd8n"]
+
+[ext_resource type="Texture2D" uid="uid://pc6ginj6rksr" path="res://assets/textures/environmens/yuTian/1_7-0.png" id="1_l0qeu"]
+
+[sub_resource type="Gradient" id="Gradient_1g6ct"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0.917647)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yc183"]
+gradient = SubResource("Gradient_1g6ct")
+fill = 1
+fill_from = Vector2(0.5, 0.555046)
+fill_to = Vector2(0.192661, 0.165138)
+
+[node name="StaticBody2D" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_l0qeu")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(52, -19)
+scale = Vector2(1.32813, 1.625)
+color = Color(0.862745, 0.564706, 0.254902, 1)
+energy = 1.72
+texture = SubResource("GradientTexture2D_yc183")
+texture_scale = 2.0
+height = 40.0
+
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+position = Vector2(-49.5, -22)
+scale = Vector2(1.30469, 1.67187)
+color = Color(0.862745, 0.564706, 0.254902, 1)
+energy = 1.72
+texture = SubResource("GradientTexture2D_yc183")
+texture_scale = 2.0
+height = 40.0
+
+[node name="PointLight2D3" type="PointLight2D" parent="."]
+position = Vector2(1, -54)
+scale = Vector2(1, 1.21875)
+color = Color(0.862745, 0.564706, 0.254902, 1)
+energy = 1.72
+texture = SubResource("GradientTexture2D_yc183")
+texture_scale = 2.0
+height = 40.0

@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3 uid="uid://bq61mvxmy8jbs"]
+
+[ext_resource type="Texture2D" uid="uid://n5mbchu0vqw1" path="res://assets/textures/TeXiao/HitFX/2/HitFX2.png" id="1_5lxi4"]
+[ext_resource type="Script" uid="uid://2d7j6pyc8xqw" path="res://TeXiao/Hurt/hurt_te_xiao_a.gd" id="1_256gf"]
+[ext_resource type="Texture2D" uid="uid://vbm8qwxb75dj" path="res://assets/textures/TeXiao/HitFX/2/HitFX3.png" id="2_yrjut"]
+[ext_resource type="Texture2D" uid="uid://cw5d7e6xh7c2k" path="res://assets/textures/TeXiao/HitFX/2/HitFX4.png" id="3_256gf"]
+[ext_resource type="Texture2D" uid="uid://cfcwo0sdeu32r" path="res://assets/textures/TeXiao/HitFX/2/HitFX5.png" id="4_osar3"]
+[ext_resource type="Texture2D" uid="uid://nh8e603ebjli" path="res://assets/textures/TeXiao/HitFX/2/HitFX6.png" id="5_jntg2"]
+
+[sub_resource type="Animation" id="Animation_hnkah"]
+resource_name = "A"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitFx2:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_5lxi4"), ExtResource("2_yrjut"), ExtResource("3_256gf"), ExtResource("4_osar3"), ExtResource("5_jntg2")]
+}
+
+[sub_resource type="Animation" id="Animation_khcwv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitFx2:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_5lxi4")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f5n4j"]
+_data = {
+&"A": SubResource("Animation_hnkah"),
+&"RESET": SubResource("Animation_khcwv")
+}
+
+[node name="HurtTeXiao_A" type="Node2D"]
+script = ExtResource("1_256gf")
+
+[node name="HitFx2" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("1_5lxi4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_f5n4j")
+}

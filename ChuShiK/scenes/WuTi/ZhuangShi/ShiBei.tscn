@@ -1,0 +1,138 @@
+[gd_scene load_steps=19 format=3 uid="uid://c0am7v42tr8w2"]
+
+[ext_resource type="Script" uid="uid://0em4g1of8jpk" path="res://scenes/WuTi/ZhuangShi/shi_bei.gd" id="1_fel7d"]
+[ext_resource type="Texture2D" uid="uid://r0kcu0otrqke" path="res://assets/textures/environmens/ZhenTan/Obelisk_effects.png" id="2_fel7d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2c3y1"]
+size = Vector2(122, 221.389)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fel7d"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(0, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kair4"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(190, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjvfh"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(380, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgnor"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(570, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfcyy"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(760, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjane"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(950, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16w1r"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(1140, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4mfh"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(1330, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwfih"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(1520, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uynoy"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(1710, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjcy4"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(1900, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruk7x"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(2090, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2s5f"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(2280, 0, 190, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3asfr"]
+atlas = ExtResource("2_fel7d")
+region = Rect2(2470, 0, 190, 380)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wbao7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fel7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kair4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjvfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgnor")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfcyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjane")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16w1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4mfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwfih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uynoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjcy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruk7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2s5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3asfr")
+}],
+"loop": false,
+"name": &"QiDong",
+"speed": 10.0
+}]
+
+[node name="ShiBei" type="Area2D"]
+y_sort_enabled = true
+scale = Vector2(0.36, 0.36)
+script = ExtResource("1_fel7d")
+metadata/_custom_type_script = "uid://b1wl7xautox6k"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.77778, -63.4722)
+shape = SubResource("RectangleShape2D_2c3y1")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, -69.4444)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-4, 107, -1, 107, 15, 102, 36, 95, 36, 88, 35, 82, 33.3333, 69.4444, 27.7778, 66.6667, 13.8889, 69.4444, -13.8889, 69.4444, -36.1111, 66.6667, -40, 69, -41, 78, -43, 90, -43, 95, -6, 107)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(9.53674e-07, -138.889)
+sprite_frames = SubResource("SpriteFrames_wbao7")
+animation = &"QiDong"
+frame = 13
+frame_progress = 1.0

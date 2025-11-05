@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="DialogueGroup" load_steps=15 format=3 uid="uid://by7r25ndf74gj"]
+
+[ext_resource type="Script" uid="uid://xqv6nkets5yh" path="res://Class/DuiHuaXiTong/Dialogue.gd" id="1_fh3d1"]
+[ext_resource type="Texture2D" uid="uid://djx0a3xi4nb3w" path="res://assets/textures/characters/NPC/CunMing/bearded-idle.png" id="2_ifkrd"]
+[ext_resource type="Script" uid="uid://dvhvlowbxwn7i" path="res://Class/DuiHuaXiTong/Dialogue_group.gd" id="2_lu3ry"]
+[ext_resource type="Texture2D" uid="uid://hmnojgwlsh47" path="res://assets/textures/characters/K/IDLE.png" id="3_ifkrd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bps5"]
+atlas = ExtResource("2_ifkrd")
+region = Rect2(7, 5, 23, 33)
+
+[sub_resource type="Resource" id="Resource_fh3d1"]
+script = ExtResource("1_fh3d1")
+character_name = "大叔"
+content = "生面孔,你也是为了这个村的节日来的吗?"
+avatar = SubResource("AtlasTexture_8bps5")
+FanZhuan = true
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[sub_resource type="Resource" id="Resource_vmbgs"]
+script = ExtResource("1_fh3d1")
+character_name = "大叔"
+content = "不管是不是,我劝你赶紧离开这里。"
+avatar = SubResource("AtlasTexture_8bps5")
+FanZhuan = true
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmbgs"]
+atlas = ExtResource("3_ifkrd")
+region = Rect2(51, 39, 16, 28)
+
+[sub_resource type="Resource" id="Resource_xprub"]
+script = ExtResource("1_fh3d1")
+ShiJian_Name = "选择1"
+character_name = "K"
+avatar = SubResource("AtlasTexture_vmbgs")
+avatar_Jiu = SubResource("AtlasTexture_8bps5")
+show_on_left = true
+XuanXiang_bool = true
+XuanXiang_content_1 = "为什么?"
+XuanXiang_1_TiaoZhuan = 3
+XuanXiang_content_2 = "(无视他)"
+XuanXiang_2_TiaoZhuan = 5
+XuanXiang_content_3 = "这是什么地方?"
+XuanXiang_3_TiaoZhuan = 7
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[sub_resource type="Resource" id="Resource_ifkrd"]
+script = ExtResource("1_fh3d1")
+ShiJian_Name = "询问1"
+character_name = "大叔"
+content = "听着,我也不想当谜语人,但是这里有规矩我不能说。"
+avatar = SubResource("AtlasTexture_8bps5")
+avatar_Jiu = SubResource("AtlasTexture_vmbgs")
+FanZhuan = true
+TiaoZhuan = 4
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[sub_resource type="Resource" id="Resource_v7qer"]
+script = ExtResource("1_fh3d1")
+ShiJian_Name = "询问2"
+character_name = "大叔"
+content = "你知道好奇心害死猫吗,这个不知道是哪个世界的词,在这里很管用。"
+avatar = SubResource("AtlasTexture_8bps5")
+avatar_Jiu = SubResource("AtlasTexture_vmbgs")
+FanZhuan = true
+TiaoZhuan = 6
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[sub_resource type="Resource" id="Resource_8bps5"]
+script = ExtResource("1_fh3d1")
+ShiJian_Name = "无视1"
+character_name = "大叔"
+content = "你不是第一个,也不是最后一个。"
+avatar = SubResource("AtlasTexture_8bps5")
+avatar_Jiu = SubResource("AtlasTexture_vmbgs")
+FanZhuan = true
+JieShu = true
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[sub_resource type="Resource" id="Resource_jtgcq"]
+script = ExtResource("1_fh3d1")
+character_name = "大叔"
+content = "决定权在你，这里欢迎所有外来生物"
+avatar = SubResource("AtlasTexture_8bps5")
+avatar_Jiu = SubResource("AtlasTexture_vmbgs")
+FanZhuan = true
+JieShu = true
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[sub_resource type="Resource" id="Resource_23rco"]
+script = ExtResource("1_fh3d1")
+character_name = "大叔"
+content = "你很幽默是吗,能到这里的人怎么可能不知道这里是什么地方,一边去别烦我。"
+avatar = SubResource("AtlasTexture_8bps5")
+avatar_Jiu = SubResource("AtlasTexture_vmbgs")
+FanZhuan = true
+metadata/_custom_type_script = "uid://xqv6nkets5yh"
+
+[resource]
+script = ExtResource("2_lu3ry")
+dialogue_list = Array[ExtResource("1_fh3d1")]([SubResource("Resource_fh3d1"), SubResource("Resource_vmbgs"), SubResource("Resource_xprub"), SubResource("Resource_ifkrd"), SubResource("Resource_v7qer"), SubResource("Resource_8bps5"), SubResource("Resource_jtgcq"), SubResource("Resource_23rco")])
+metadata/_custom_type_script = "uid://dvhvlowbxwn7i"

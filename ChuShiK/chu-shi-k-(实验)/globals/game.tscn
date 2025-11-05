@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://b32h1dcfqvplt"]
+
+[ext_resource type="Script" uid="uid://nknpj6pmpf2" path="res://globals/game.gd" id="1_qdmn5"]
+[ext_resource type="Script" uid="uid://d0mclbje6s1ih" path="res://Class/Stats.gd" id="2_j4t3q"]
+
+[node name="Game" type="CanvasLayer"]
+layer = 128
+script = ExtResource("1_qdmn5")
+
+[node name="K_Stats" type="Node" parent="."]
+script = ExtResource("2_j4t3q")
+max_health = 20.0
+metadata/_custom_type_script = "uid://d0mclbje6s1ih"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

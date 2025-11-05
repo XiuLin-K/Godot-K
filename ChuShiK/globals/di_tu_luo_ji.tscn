@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://j2xeiufahpa7"]
+
+[ext_resource type="Script" uid="uid://dl2ktmg67dd4v" path="res://Class/HengBanDiTu.gd" id="1_paixe"]
+
+[node name="DiTuLuoJi" type="Node2D"]
+script = ExtResource("1_paixe")

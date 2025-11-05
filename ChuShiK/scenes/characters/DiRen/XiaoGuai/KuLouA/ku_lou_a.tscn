@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2nocyud20nyl"]
+
+[ext_resource type="PackedScene" uid="uid://cjnwqqinugg87" path="res://globals/Enemy.tscn" id="1_dpe4t"]
+[ext_resource type="Script" uid="uid://bdf3231uky00q" path="res://scenes/characters/DiRen/XiaoGuai/KuLouA/ku_lou_a.gd" id="2_xugwl"]
+[ext_resource type="PackedScene" uid="uid://bq61mvxmy8jbs" path="res://TeXiao/Hurt/hurt_te_xiao_a.tscn" id="3_86emm"]
+
+[node name="KuLouA" instance=ExtResource("1_dpe4t")]
+script = ExtResource("2_xugwl")
+HurtTeXiao_scenes = {
+"A": ExtResource("3_86emm")
+}
+shoot_cooldown = 0.3
+
+[node name="Stats" parent="." index="4"]
+max_health = 150.0

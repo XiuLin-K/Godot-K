@@ -1,0 +1,19 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://dyvlu7nncjuy2"]
+
+[ext_resource type="FontFile" uid="uid://b3h3pg104jvcp" path="res://assets/textures/ui/Silver2.ttf" id="1_t4rur"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cd12r"]
+
+[resource]
+Button/colors/font_focus_color = Color(0, 1, 0.75, 1)
+Button/colors/font_hover_color = Color(0, 1, 0.74902, 1)
+Button/colors/font_pressed_color = Color(0, 1, 0.74902, 1)
+Button/font_sizes/font_size = 16
+Button/fonts/font = ExtResource("1_t4rur")
+Button/styles/disabled = SubResource("StyleBoxEmpty_cd12r")
+Button/styles/focus = SubResource("StyleBoxEmpty_cd12r")
+Button/styles/hover = SubResource("StyleBoxEmpty_cd12r")
+Button/styles/normal = SubResource("StyleBoxEmpty_cd12r")
+Button/styles/pressed = SubResource("StyleBoxEmpty_cd12r")
+Button/styles/pressed_mirrored = SubResource("StyleBoxEmpty_cd12r")
+HBoxContainer/constants/separation = -1

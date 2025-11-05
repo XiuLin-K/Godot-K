@@ -1,0 +1,198 @@
+[gd_scene load_steps=11 format=3 uid="uid://151ax405upbk"]
+
+[ext_resource type="PackedScene" uid="uid://d0hwvlipmtty0" path="res://scenes/characters/NPC/npc_mo_ban.tscn" id="1_qxs0k"]
+[ext_resource type="Script" uid="uid://cb2i7a45deqkk" path="res://scenes/characters/NPC/NPC_XiaoZhen/JiuDanLaoBan.gd" id="2_i1ac5"]
+[ext_resource type="Texture2D" uid="uid://djx0a3xi4nb3w" path="res://assets/textures/characters/NPC/CunMing/bearded-idle.png" id="3_cfi85"]
+[ext_resource type="Texture2D" uid="uid://dhmh106rahivv" path="res://assets/textures/characters/NPC/CunMing/bearded-walk.png" id="4_dic8e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vmur0"]
+size = Vector2(17, 42)
+
+[sub_resource type="Animation" id="Animation_41bfm"]
+resource_name = "IDLE"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Graphics/Sprite2D:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Graphics/Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.134639, 0.232602, 0.381504, 0.481504),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Graphics/Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_cfi85")]
+}
+
+[sub_resource type="Animation" id="Animation_vmur0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Graphics/Sprite2D:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Graphics/Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Graphics/Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_cfi85")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Graphics/Sprite2D:vframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_5j0nr"]
+resource_name = "WALK"
+length = 0.75
+loop_mode = 1
+step = 0.13
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Graphics/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_dic8e")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Graphics/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Graphics/Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Graphics/Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5j0nr"]
+_data = {
+&"IDLE": SubResource("Animation_41bfm"),
+&"RESET": SubResource("Animation_vmur0"),
+&"WALK": SubResource("Animation_5j0nr")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41bfm"]
+size = Vector2(50, 47)
+
+[node name="NpcJiuDianLaoBan" instance=ExtResource("1_qxs0k")]
+script = ExtResource("2_i1ac5")
+
+[node name="RayCast2D" type="RayCast2D" parent="Graphics" index="0"]
+position = Vector2(-6, -22)
+target_position = Vector2(51, 0)
+
+[node name="Sprite2D" parent="Graphics" index="1"]
+position = Vector2(-0.5, -26.5)
+scale = Vector2(1.025, 1.1276596)
+texture = ExtResource("3_cfi85")
+hframes = 5
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-0.5, -21)
+shape = SubResource("RectangleShape2D_vmur0")
+
+[node name="AnimationPlayer" parent="." index="2"]
+deterministic = true
+libraries = {
+&"": SubResource("AnimationLibrary_5j0nr")
+}
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="NpcHuDong" index="0"]
+position = Vector2(0, -23.5)
+shape = SubResource("RectangleShape2D_41bfm")
+debug_color = Color(0.821191, 0.283367, 0.718883, 0.42)
+
+[node name="Timer" parent="." index="5"]
+one_shot = true
+
+[connection signal="interacted" from="NpcHuDong" to="." method="_on_npc_hu_dong_interacted"]

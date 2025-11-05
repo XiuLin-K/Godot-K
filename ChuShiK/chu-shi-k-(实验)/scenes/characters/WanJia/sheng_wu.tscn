@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://cih7idqa3471k"]
+
+[ext_resource type="Script" uid="uid://7dkmbcj0q1pt" path="res://Class/Hurtbox.gd" id="1_ald2i"]
+[ext_resource type="Script" uid="uid://b4it4os8mneoc" path="res://scenes/characters/WanJia/sheng_wu.gd" id="1_u14xf"]
+[ext_resource type="Script" uid="uid://o50jo16tm4xq" path="res://Class/Hitbox.gd" id="2_u14xf"]
+[ext_resource type="Script" uid="uid://dn2led73r8oq" path="res://Class/ZuangTiJi.gd" id="3_vickw"]
+[ext_resource type="Script" uid="uid://d0mclbje6s1ih" path="res://Class/Stats.gd" id="4_5b7qb"]
+
+[node name="ShengWu" type="CharacterBody2D"]
+script = ExtResource("1_u14xf")
+direction = -1
+
+[node name="Graphics" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Graphics"]
+
+[node name="Hitbox" type="Area2D" parent="Graphics"]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("2_u14xf")
+
+[node name="Hurtbox" type="Area2D" parent="Graphics"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_ald2i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="ZhuangTaiJi" type="Node" parent="."]
+script = ExtResource("3_vickw")
+metadata/_custom_type_script = "uid://dn2led73r8oq"
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("4_5b7qb")
+metadata/_custom_type_script = "uid://d0mclbje6s1ih"

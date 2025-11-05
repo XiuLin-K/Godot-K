@@ -1,0 +1,137 @@
+[gd_scene load_steps=5 format=3 uid="uid://dwa1qn0ft0bs7"]
+
+[ext_resource type="FontFile" uid="uid://b3h3pg104jvcp" path="res://assets/textures/ui/Silver2.ttf" id="1_cwb7g"]
+[ext_resource type="Script" uid="uid://c0gbs7k5pmmwo" path="res://globals/dui_hua_xi_tong.gd" id="1_x763s"]
+[ext_resource type="Theme" uid="uid://dyvlu7nncjuy2" path="res://scenes/ui/DuiHuaXiTong.tres" id="3_0kip8"]
+[ext_resource type="FontFile" uid="uid://dgfr1qrtrkj5m" path="res://assets/textures/ui/Silver.ttf" id="4_f1mhe"]
+
+[node name="Control" type="Control" node_paths=PackedStringArray("character_name_text", "text_box", "left_avater", "right_avater", "XuanXiang_Text_1", "XuanXiang_Text_2", "XuanXiang_Text_3")]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x763s")
+character_name_text = NodePath("CanvasLayer/HBoxContainer/Panel/Name")
+text_box = NodePath("CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/Text")
+left_avater = NodePath("CanvasLayer/HBoxContainer/LeftAvatar")
+right_avater = NodePath("CanvasLayer/HBoxContainer/RightAvatar")
+XuanXiang_Text_1 = NodePath("CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer/XuanXiang_1")
+XuanXiang_Text_2 = NodePath("CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer/XuanXiang_2")
+XuanXiang_Text_3 = NodePath("CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer/XuanXiang_3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -77.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_0kip8")
+
+[node name="LeftAvatar" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+modulate = Color(0.64, 0.64, 0.64, 1)
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Panel" type="Panel" parent="CanvasLayer/HBoxContainer"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="CanvasLayer/HBoxContainer/Panel"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -15.0
+offset_right = 255.0
+offset_bottom = 11.0
+theme_override_fonts/font = ExtResource("1_cwb7g")
+theme_override_font_sizes/font_size = 23
+text = "名字"
+
+[node name="Panel2" type="Panel" parent="CanvasLayer/HBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HBoxContainer/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 11
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer"]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f1mhe")
+theme_override_font_sizes/font_size = 16
+text = "内容"
+autowrap_mode = 3
+
+[node name="XuanXiangZu" type="MarginContainer" parent="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 1
+
+[node name="XuanXiang_1" type="Button" parent="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_0kip8")
+text = "123
+"
+
+[node name="XuanXiang_2" type="Button" parent="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer"]
+custom_minimum_size = Vector2(100, 15)
+layout_mode = 2
+text = "13"
+
+[node name="XuanXiang_3" type="Button" parent="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer"]
+custom_minimum_size = Vector2(100, 15)
+layout_mode = 2
+text = "123111111111"
+
+[node name="Button" type="Button" parent="CanvasLayer/HBoxContainer/Panel"]
+layout_mode = 0
+offset_left = 268.0
+offset_top = -135.0
+offset_right = 312.0
+offset_bottom = -104.0
+theme_override_colors/font_pressed_color = Color(0.7086883, 0.8798373, 1, 1)
+theme_override_font_sizes/font_size = 23
+text = "跳过>>"
+
+[node name="RightAvatar" type="TextureRect" parent="CanvasLayer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+stretch_mode = 5
+
+[connection signal="gui_input" from="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer" to="." method="_on_margin_container_gui_input"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer/XuanXiang_1" to="." method="_on_xuan_xiang_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer/XuanXiang_2" to="." method="_on_xuan_xiang_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Panel/Panel2/MarginContainer/VBoxContainer/XuanXiangZu/VBoxContainer/XuanXiang_3" to="." method="_on_xuan_xiang_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Panel/Button" to="." method="_on_button_pressed"]

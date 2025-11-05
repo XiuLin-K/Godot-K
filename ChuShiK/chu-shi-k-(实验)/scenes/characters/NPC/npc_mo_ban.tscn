@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0hwvlipmtty0"]
+
+[ext_resource type="Script" uid="uid://bwnivce7vun15" path="res://scenes/characters/NPC/npc_mo_ban.gd" id="1_txa1t"]
+[ext_resource type="Script" uid="uid://dn2led73r8oq" path="res://Class/ZuangTiJi.gd" id="2_cf5c8"]
+[ext_resource type="Script" uid="uid://btvsisawq573b" path="res://scenes/characters/NPC/hu_dong.gd" id="4_cf5c8"]
+
+[node name="NpcMoBan" type="CharacterBody2D"]
+z_index = -1
+collision_layer = 32
+script = ExtResource("1_txa1t")
+
+[node name="Graphics" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Graphics"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="ZhuangTaiJi" type="Node" parent="."]
+script = ExtResource("2_cf5c8")
+metadata/_custom_type_script = "uid://dn2led73r8oq"
+
+[node name="NpcHuDong" type="Area2D" parent="."]
+script = ExtResource("4_cf5c8")
+metadata/_custom_type_script = "uid://b8jgid66bnl46"
+
+[node name="Timer" type="Timer" parent="."]

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2wbcjr7ky2ar"]
+
+[ext_resource type="Shader" uid="uid://vw2c66fmljxw" path="res://scenes/ZhouSeQi/Vignette.gdshader" id="1_a8i0h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l46qo"]
+shader = ExtResource("1_a8i0h")
+shader_parameter/alpha = 0.24
+shader_parameter/inner_radius = 0.815
+shader_parameter/outer_radius = 1.23
+
+[node name="Vignette" type="CanvasLayer"]
+layer = 99
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_l46qo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,183 @@
+[gd_scene load_steps=19 format=3 uid="uid://bkesaa0f0vtiw"]
+
+[ext_resource type="PackedScene" uid="uid://cjnwqqinugg87" path="res://globals/Enemy.tscn" id="1_jfnwm"]
+[ext_resource type="Script" uid="uid://buspo5yroxp7u" path="res://scenes/characters/DiRen/jia_ren.gd" id="2_lwrei"]
+[ext_resource type="Texture2D" uid="uid://da8gn6tdhu0o8" path="res://assets/textures/characters/JiaRen/Idle/Idle.png" id="2_sr8f3"]
+[ext_resource type="PackedScene" uid="uid://bq61mvxmy8jbs" path="res://TeXiao/Hurt/hurt_te_xiao_a.tscn" id="3_h42a1"]
+[ext_resource type="Texture2D" uid="uid://tddbpbnywdky" path="res://assets/textures/characters/JiaRen/Hited/Hited1.png" id="3_wt1w3"]
+[ext_resource type="Shader" uid="uid://bfhqbrwvniv7p" path="res://scenes/ZhouSeQi/ge_er_zan.gdshader" id="4_nctvu"]
+[ext_resource type="Texture2D" uid="uid://o5u5juyyk4me" path="res://assets/textures/characters/JiaRen/Hited/Hited2.png" id="4_tttt0"]
+[ext_resource type="Texture2D" uid="uid://ds3kf4cufv5hp" path="res://assets/textures/characters/JiaRen/Hited/Hited3.png" id="5_xtpvu"]
+[ext_resource type="Texture2D" uid="uid://bdp2bpo8o0cb5" path="res://assets/textures/characters/JiaRen/Hited/Hited4.png" id="6_dekw0"]
+[ext_resource type="Texture2D" uid="uid://du6ppaikae1wm" path="res://assets/textures/characters/JiaRen/Hited/Hited5.png" id="7_kk1ic"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0aa1r"]
+shader = ExtResource("4_nctvu")
+shader_parameter/time_factor = 0.0
+shader_parameter/progress = 0.0
+shader_parameter/oneshot = true
+shader_parameter/BaiSe = 0.0
+shader_parameter/init_size = 0.05
+shader_parameter/init_interval = 0.1
+shader_parameter/init_offset = 0.0
+shader_parameter/init_num = 10.0
+shader_parameter/init_direction = Vector2(0, 0)
+shader_parameter/rnd_direction_factor = Vector2(1, 1)
+shader_parameter/rnd_size_factor = Vector2(1, 1)
+shader_parameter/rnd_rotate_factor = 11.5
+shader_parameter/rnd_rotate_offset = 0.0
+shader_parameter/angle_velocity_min = -5.6
+shader_parameter/angle_velocity_max = 9.2
+shader_parameter/expand_factor = Vector2(3, 3)
+shader_parameter/expand_offset = Vector2(-1, -1)
+shader_parameter/bounce_thresh = 1.0
+shader_parameter/bounce_factor = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mow7"]
+size = Vector2(13, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mewlg"]
+size = Vector2(14, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwrei"]
+size = Vector2(13, 35)
+
+[sub_resource type="Animation" id="Animation_rs6xh"]
+resource_name = "Hited"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Graphics/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_wt1w3"), ExtResource("4_tttt0"), ExtResource("5_xtpvu"), ExtResource("6_dekw0"), ExtResource("7_kk1ic")]
+}
+
+[sub_resource type="Animation" id="Animation_0aa1r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Graphics/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_sr8f3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Graphics/Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -24)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Graphics/Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_nctvu"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Graphics/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_sr8f3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Graphics/Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -24)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Graphics/Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pt6ne"]
+_data = {
+&"Hited": SubResource("Animation_rs6xh"),
+&"RESET": SubResource("Animation_0aa1r"),
+&"idle": SubResource("Animation_nctvu")
+}
+
+[node name="JiaRen" groups=["Enemy"] instance=ExtResource("1_jfnwm")]
+z_index = -1
+scale = Vector2(1.2, 1.2)
+script = ExtResource("2_lwrei")
+HurtTeXiao_scenes = {
+"A": ExtResource("3_h42a1")
+}
+shoot_cooldown = 0.3
+
+[node name="Sprite2D" parent="Graphics" index="0"]
+material = SubResource("ShaderMaterial_0aa1r")
+position = Vector2(-1, -24)
+texture = ExtResource("2_sr8f3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Graphics/Hitbox" index="0"]
+position = Vector2(-15, -18)
+shape = SubResource("RectangleShape2D_7mow7")
+debug_color = Color(0.454179, 0.448577, 1, 0.42)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Graphics/Hurtbox" index="0"]
+position = Vector2(0, -17.5)
+shape = SubResource("RectangleShape2D_mewlg")
+debug_color = Color(0.949881, 0.135768, 0.45319, 0.42)
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-0.5, -17.5)
+shape = SubResource("RectangleShape2D_lwrei")
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"": SubResource("AnimationLibrary_pt6ne")
+}
+
+[node name="Stats" parent="." index="4"]
+max_health = 500
+
+[connection signal="hurt" from="Graphics/Hurtbox" to="." method="_on_hurtbox_hurt"]

@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cikjkjjdq3od8"]
+
+[ext_resource type="Texture2D" uid="uid://n58txn4vg7h7" path="res://assets/textures/characters/ATM/DJ/IDEL/IDEL1-sheet.png" id="1_hwgyn"]
+
+[sub_resource type="Animation" id="Animation_mgqc2"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_mfg1m"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xdsdx"]
+_data = {
+&"RESET": SubResource("Animation_mgqc2"),
+&"new_animation": SubResource("Animation_mfg1m")
+}
+
+[node name="main" type="Node2D"]
+
+[node name="Idel1-sheet" type="Sprite2D" parent="."]
+position = Vector2(3, -43)
+texture = ExtResource("1_hwgyn")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xdsdx")
+}

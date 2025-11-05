@@ -1,0 +1,23 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://d05e5at7cktk1"]
+
+[ext_resource type="FontFile" uid="uid://b3h3pg104jvcp" path="res://assets/textures/ui/Silver2.ttf" id="1_2tpl4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i4wys"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2tpl4"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.683298, 0.705894, 1)
+border_blend = true
+
+[resource]
+default_font = ExtResource("1_2tpl4")
+Button/font_sizes/font_size = 25
+Button/styles/disabled = SubResource("StyleBoxEmpty_i4wys")
+Button/styles/focus = SubResource("StyleBoxFlat_2tpl4")
+Button/styles/hover = SubResource("StyleBoxEmpty_i4wys")
+Button/styles/normal = SubResource("StyleBoxEmpty_i4wys")
+Button/styles/pressed = SubResource("StyleBoxEmpty_i4wys")
